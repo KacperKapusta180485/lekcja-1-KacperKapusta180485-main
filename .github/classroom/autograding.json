@@ -1,0 +1,254 @@
+{
+  "tests": [
+    {
+      "name": "Z1 – lot krotki (500km/500kmh = 1 godz. 0 min.)",
+      "setup": "cd zadanie1_dane_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie1_dane_lotu && printf 'LO1\n100\n500\n500\n' | ./prog",
+      "input": "",
+      "output": "1 godz. 0 min.",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z1 – lot standardowy (1200km/850kmh = 1 godz. 24 min.)",
+      "setup": "cd zadanie1_dane_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie1_dane_lotu && printf 'LO452\n180\n1200\n850\n' | ./prog",
+      "input": "",
+      "output": "1 godz. 24 min.",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 4
+    },
+    {
+      "name": "Z1 – lot dlugi (8000km/900kmh = 8 godz. 53 min.)",
+      "setup": "cd zadanie1_dane_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie1_dane_lotu && printf 'LO900\n300\n8000\n900\n' | ./prog",
+      "input": "",
+      "output": "8 godz. 53 min.",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z2 – zbiornik wystarczy",
+      "setup": "cd zadanie2_kalkulator_paliwa && g++ main.cpp -o prog",
+      "run": "cd zadanie2_kalkulator_paliwa && printf '800\n600\n300\n20\n500\n' | ./prog",
+      "input": "",
+      "output": "TAK",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 4
+    },
+    {
+      "name": "Z2 – zbiornik NIE wystarczy",
+      "setup": "cd zadanie2_kalkulator_paliwa && g++ main.cpp -o prog",
+      "run": "cd zadanie2_kalkulator_paliwa && printf '1000\n500\n400\n25\n900\n' | ./prog",
+      "input": "",
+      "output": "NIE",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z2 – formatowanie 2 miejsca po przecinku",
+      "setup": "cd zadanie2_kalkulator_paliwa && g++ main.cpp -o prog",
+      "run": "cd zadanie2_kalkulator_paliwa && printf '800\n600\n300\n20\n500\n' | ./prog",
+      "input": "",
+      "output": "400.00",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z3 – odwolanie z powodu burzy",
+      "setup": "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog",
+      "run": "cd zadanie3_strefa_pogodowa && printf '5.0\n10\nT\n' | ./prog",
+      "input": "",
+      "output": "ODWOLAJ LOT",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z3 – odwolanie widocznosc < 1km",
+      "setup": "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog",
+      "run": "cd zadanie3_strefa_pogodowa && printf '0.5\n10\nN\n' | ./prog",
+      "input": "",
+      "output": "ODWOLAJ LOT",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z3 – ostrzezenie (widocznosc 2.5km, wiatr 25 wezlow)",
+      "setup": "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog",
+      "run": "cd zadanie3_strefa_pogodowa && printf '2.5\n25\nN\n' | ./prog",
+      "input": "",
+      "output": "LOT Z OSTRZEZENIEM",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z3 – lot dozwolony (dobre warunki)",
+      "setup": "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog",
+      "run": "cd zadanie3_strefa_pogodowa && printf '10.0\n10\nN\n' | ./prog",
+      "input": "",
+      "output": "LOT DOZWOLONY",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z4 – litera E (Europa Polnocna)",
+      "setup": "cd zadanie4_kod_lotniska && g++ main.cpp -o prog",
+      "run": "cd zadanie4_kod_lotniska && printf 'E\n' | ./prog",
+      "input": "",
+      "output": "Europa Polnocna",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z4 – litera K (USA)",
+      "setup": "cd zadanie4_kod_lotniska && g++ main.cpp -o prog",
+      "run": "cd zadanie4_kod_lotniska && printf 'K\n' | ./prog",
+      "input": "",
+      "output": "USA",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z4 – litera Y (Australia)",
+      "setup": "cd zadanie4_kod_lotniska && g++ main.cpp -o prog",
+      "run": "cd zadanie4_kod_lotniska && printf 'Y\n' | ./prog",
+      "input": "",
+      "output": "Australia",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z4 – litera Z (Chiny)",
+      "setup": "cd zadanie4_kod_lotniska && g++ main.cpp -o prog",
+      "run": "cd zadanie4_kod_lotniska && printf 'Z\n' | ./prog",
+      "input": "",
+      "output": "Chiny",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z4 – nieznana litera X (default)",
+      "setup": "cd zadanie4_kod_lotniska && g++ main.cpp -o prog",
+      "run": "cd zadanie4_kod_lotniska && printf 'X\n' | ./prog",
+      "input": "",
+      "output": "nierozpoznany",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z5 – kod 7700 (nagly wypadek)",
+      "setup": "cd zadanie5_transponder && g++ main.cpp -o prog",
+      "run": "cd zadanie5_transponder && printf '7700\n' | ./prog",
+      "input": "",
+      "output": "wypadek",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z5 – kod 7000 (VFR Europa)",
+      "setup": "cd zadanie5_transponder && g++ main.cpp -o prog",
+      "run": "cd zadanie5_transponder && printf '7000\n' | ./prog",
+      "input": "",
+      "output": "VFR",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z5 – kod 7500 (porwanie)",
+      "setup": "cd zadanie5_transponder && g++ main.cpp -o prog",
+      "run": "cd zadanie5_transponder && printf '7500\n' | ./prog",
+      "input": "",
+      "output": "Porwanie",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z5 – niepoprawna cyfra oktalna (4829)",
+      "setup": "cd zadanie5_transponder && g++ main.cpp -o prog",
+      "run": "cd zadanie5_transponder && printf '4829\n' | ./prog",
+      "input": "",
+      "output": "Niepoprawny",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z5 – zla dlugosc kodu (77)",
+      "setup": "cd zadanie5_transponder && g++ main.cpp -o prog",
+      "run": "cd zadanie5_transponder && printf '77\n' | ./prog",
+      "input": "",
+      "output": "Niepoprawny",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z6 – plan IFR dozwolony, paliwo OK",
+      "setup": "cd zadanie6_plan_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie6_plan_lotu && printf 'SP-LRA\nI\n35000\n1.0\n500\n1200\n850\n850\n300\n' | ./prog",
+      "input": "",
+      "output": "TAK",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 3
+    },
+    {
+      "name": "Z6 – plan VFR odrzucony (zla widocznosc)",
+      "setup": "cd zadanie6_plan_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie6_plan_lotu && printf 'SP-ABC\nV\n5000\n2.0\n2000\n300\n200\n500\n80\n' | ./prog",
+      "input": "",
+      "output": "NIE",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z6 – plan VFR dozwolony",
+      "setup": "cd zadanie6_plan_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie6_plan_lotu && printf 'SP-XYZ\nV\n5000\n8.0\n2000\n200\n180\n200\n40\n' | ./prog",
+      "input": "",
+      "output": "TAK",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z6 – niewystarczajace paliwo IFR",
+      "setup": "cd zadanie6_plan_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie6_plan_lotu && printf 'SP-LRB\nI\n35000\n1.0\n500\n1200\n850\n300\n300\n' | ./prog",
+      "input": "",
+      "output": "NIE",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 2
+    },
+    {
+      "name": "Z6 – poprawny czas lotu w planie",
+      "setup": "cd zadanie6_plan_lotu && g++ main.cpp -o prog",
+      "run": "cd zadanie6_plan_lotu && printf 'SP-LRA\nI\n35000\n1.0\n500\n1200\n850\n850\n300\n' | ./prog",
+      "input": "",
+      "output": "1 godz. 24 min.",
+      "comparison": "included",
+      "timeout": 10,
+      "points": 1
+    }
+  ]
+}

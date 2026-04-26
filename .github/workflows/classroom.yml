@@ -1,0 +1,381 @@
+name: Autograding Tests
+
+on:
+  - push
+  - workflow_dispatch
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── ZADANIE 1 ────────────────────────────────────────────────────────────
+      - name: "[Z1] Lot krotki 500km"
+        id: z1a
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z1 lot krotki"
+          setup-command: "cd zadanie1_dane_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie1_dane_lotu && printf 'LO1\n100\n500\n500\n' | ./prog"
+          input: ""
+          expected-output: "1 godz. 0 min."
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      - name: "[Z1] Lot standardowy 1200km"
+        id: z1b
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z1 lot standardowy"
+          setup-command: "cd zadanie1_dane_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie1_dane_lotu && printf 'LO452\n180\n1200\n850\n' | ./prog"
+          input: ""
+          expected-output: "1 godz. 24 min."
+          comparison-method: contains
+          timeout: 10
+          max-score: 4
+
+      - name: "[Z1] Lot dlugi 8000km"
+        id: z1c
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z1 lot dlugi"
+          setup-command: "cd zadanie1_dane_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie1_dane_lotu && printf 'LO900\n300\n8000\n900\n' | ./prog"
+          input: ""
+          expected-output: "8 godz. 53 min."
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      # ── ZADANIE 2 ────────────────────────────────────────────────────────────
+      - name: "[Z2] Zbiornik wystarczy"
+        id: z2a
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z2 zbiornik wystarczy"
+          setup-command: "cd zadanie2_kalkulator_paliwa && g++ main.cpp -o prog"
+          command: "cd zadanie2_kalkulator_paliwa && printf '800\n600\n300\n20\n500\n' | ./prog"
+          input: ""
+          expected-output: "TAK"
+          comparison-method: contains
+          timeout: 10
+          max-score: 4
+
+      - name: "[Z2] Zbiornik nie wystarczy"
+        id: z2b
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z2 zbiornik nie wystarczy"
+          setup-command: "cd zadanie2_kalkulator_paliwa && g++ main.cpp -o prog"
+          command: "cd zadanie2_kalkulator_paliwa && printf '1000\n500\n400\n25\n900\n' | ./prog"
+          input: ""
+          expected-output: "NIE"
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      - name: "[Z2] Formatowanie"
+        id: z2c
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z2 formatowanie"
+          setup-command: "cd zadanie2_kalkulator_paliwa && g++ main.cpp -o prog"
+          command: "cd zadanie2_kalkulator_paliwa && printf '800\n600\n300\n20\n500\n' | ./prog"
+          input: ""
+          expected-output: "400.00"
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      # ── ZADANIE 3 ────────────────────────────────────────────────────────────
+      - name: "[Z3] Odwolanie burza"
+        id: z3a
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z3 odwolanie burza"
+          setup-command: "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog"
+          command: "cd zadanie3_strefa_pogodowa && printf '5.0\n10\nT\n' | ./prog"
+          input: ""
+          expected-output: "ODWOLAJ LOT"
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      - name: "[Z3] Odwolanie widocznosc"
+        id: z3b
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z3 odwolanie widocznosc"
+          setup-command: "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog"
+          command: "cd zadanie3_strefa_pogodowa && printf '0.5\n10\nN\n' | ./prog"
+          input: ""
+          expected-output: "ODWOLAJ LOT"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z3] Ostrzezenie"
+        id: z3c
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z3 ostrzezenie"
+          setup-command: "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog"
+          command: "cd zadanie3_strefa_pogodowa && printf '2.5\n25\nN\n' | ./prog"
+          input: ""
+          expected-output: "LOT Z OSTRZEZENIEM"
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      - name: "[Z3] Lot dozwolony"
+        id: z3d
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z3 lot dozwolony"
+          setup-command: "cd zadanie3_strefa_pogodowa && g++ main.cpp -o prog"
+          command: "cd zadanie3_strefa_pogodowa && printf '10.0\n10\nN\n' | ./prog"
+          input: ""
+          expected-output: "LOT DOZWOLONY"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      # ── ZADANIE 4 ────────────────────────────────────────────────────────────
+      - name: "[Z4] Litera E"
+        id: z4a
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z4 litera E"
+          setup-command: "cd zadanie4_kod_lotniska && g++ main.cpp -o prog"
+          command: "cd zadanie4_kod_lotniska && printf 'E\n' | ./prog"
+          input: ""
+          expected-output: "Europa Polnocna"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z4] Litera K"
+        id: z4b
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z4 litera K"
+          setup-command: "cd zadanie4_kod_lotniska && g++ main.cpp -o prog"
+          command: "cd zadanie4_kod_lotniska && printf 'K\n' | ./prog"
+          input: ""
+          expected-output: "USA"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z4] Litera Y"
+        id: z4c
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z4 litera Y"
+          setup-command: "cd zadanie4_kod_lotniska && g++ main.cpp -o prog"
+          command: "cd zadanie4_kod_lotniska && printf 'Y\n' | ./prog"
+          input: ""
+          expected-output: "Australia"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z4] Litera Z"
+        id: z4d
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z4 litera Z"
+          setup-command: "cd zadanie4_kod_lotniska && g++ main.cpp -o prog"
+          command: "cd zadanie4_kod_lotniska && printf 'Z\n' | ./prog"
+          input: ""
+          expected-output: "Chiny"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z4] Nieznana litera"
+        id: z4e
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z4 nieznana litera"
+          setup-command: "cd zadanie4_kod_lotniska && g++ main.cpp -o prog"
+          command: "cd zadanie4_kod_lotniska && printf 'X\n' | ./prog"
+          input: ""
+          expected-output: "nierozpoznany"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      # ── ZADANIE 5 ────────────────────────────────────────────────────────────
+      - name: "[Z5] Kod 7700"
+        id: z5a
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z5 kod 7700"
+          setup-command: "cd zadanie5_transponder && g++ main.cpp -o prog"
+          command: "cd zadanie5_transponder && printf '7700\n' | ./prog"
+          input: ""
+          expected-output: "wypadek"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z5] Kod 7000 VFR"
+        id: z5b
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z5 kod 7000"
+          setup-command: "cd zadanie5_transponder && g++ main.cpp -o prog"
+          command: "cd zadanie5_transponder && printf '7000\n' | ./prog"
+          input: ""
+          expected-output: "VFR"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z5] Kod 7500"
+        id: z5c
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z5 kod 7500"
+          setup-command: "cd zadanie5_transponder && g++ main.cpp -o prog"
+          command: "cd zadanie5_transponder && printf '7500\n' | ./prog"
+          input: ""
+          expected-output: "Porwanie"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z5] Niepoprawna cyfra"
+        id: z5d
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z5 niepoprawna cyfra"
+          setup-command: "cd zadanie5_transponder && g++ main.cpp -o prog"
+          command: "cd zadanie5_transponder && printf '4829\n' | ./prog"
+          input: ""
+          expected-output: "Niepoprawny"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z5] Zla dlugosc"
+        id: z5e
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z5 zla dlugosc"
+          setup-command: "cd zadanie5_transponder && g++ main.cpp -o prog"
+          command: "cd zadanie5_transponder && printf '77\n' | ./prog"
+          input: ""
+          expected-output: "Niepoprawny"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      # ── ZADANIE 6 ────────────────────────────────────────────────────────────
+      - name: "[Z6] Plan IFR dozwolony"
+        id: z6a
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z6 plan IFR dozwolony"
+          setup-command: "cd zadanie6_plan_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie6_plan_lotu && printf 'SP-LRA\nI\n35000\n1.0\n500\n1200\n850\n850\n300\n' | ./prog"
+          input: ""
+          expected-output: "TAK"
+          comparison-method: contains
+          timeout: 10
+          max-score: 3
+
+      - name: "[Z6] Plan VFR odrzucony zla widocznosc"
+        id: z6b
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z6 VFR odrzucony"
+          setup-command: "cd zadanie6_plan_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie6_plan_lotu && printf 'SP-ABC\nV\n5000\n2.0\n2000\n300\n200\n500\n80\n' | ./prog"
+          input: ""
+          expected-output: "NIE"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z6] Plan VFR dozwolony"
+        id: z6c
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z6 VFR dozwolony"
+          setup-command: "cd zadanie6_plan_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie6_plan_lotu && printf 'SP-XYZ\nV\n5000\n8.0\n2000\n200\n180\n200\n40\n' | ./prog"
+          input: ""
+          expected-output: "TAK"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z6] Niewystarczajace paliwo IFR"
+        id: z6d
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z6 brak paliwa IFR"
+          setup-command: "cd zadanie6_plan_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie6_plan_lotu && printf 'SP-LRB\nI\n35000\n1.0\n500\n1200\n850\n300\n300\n' | ./prog"
+          input: ""
+          expected-output: "NIE"
+          comparison-method: contains
+          timeout: 10
+          max-score: 2
+
+      - name: "[Z6] Czas lotu w planie"
+        id: z6e
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: "Z6 czas lotu"
+          setup-command: "cd zadanie6_plan_lotu && g++ main.cpp -o prog"
+          command: "cd zadanie6_plan_lotu && printf 'SP-LRA\nI\n35000\n1.0\n500\n1200\n850\n850\n300\n' | ./prog"
+          input: ""
+          expected-output: "1 godz. 24 min."
+          comparison-method: contains
+          timeout: 10
+          max-score: 1
+
+      # ── REPORTER ─────────────────────────────────────────────────────────────
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          Z1A_RESULTS: "${{ steps.z1a.outputs.result }}"
+          Z1B_RESULTS: "${{ steps.z1b.outputs.result }}"
+          Z1C_RESULTS: "${{ steps.z1c.outputs.result }}"
+          Z2A_RESULTS: "${{ steps.z2a.outputs.result }}"
+          Z2B_RESULTS: "${{ steps.z2b.outputs.result }}"
+          Z2C_RESULTS: "${{ steps.z2c.outputs.result }}"
+          Z3A_RESULTS: "${{ steps.z3a.outputs.result }}"
+          Z3B_RESULTS: "${{ steps.z3b.outputs.result }}"
+          Z3C_RESULTS: "${{ steps.z3c.outputs.result }}"
+          Z3D_RESULTS: "${{ steps.z3d.outputs.result }}"
+          Z4A_RESULTS: "${{ steps.z4a.outputs.result }}"
+          Z4B_RESULTS: "${{ steps.z4b.outputs.result }}"
+          Z4C_RESULTS: "${{ steps.z4c.outputs.result }}"
+          Z4D_RESULTS: "${{ steps.z4d.outputs.result }}"
+          Z4E_RESULTS: "${{ steps.z4e.outputs.result }}"
+          Z5A_RESULTS: "${{ steps.z5a.outputs.result }}"
+          Z5B_RESULTS: "${{ steps.z5b.outputs.result }}"
+          Z5C_RESULTS: "${{ steps.z5c.outputs.result }}"
+          Z5D_RESULTS: "${{ steps.z5d.outputs.result }}"
+          Z5E_RESULTS: "${{ steps.z5e.outputs.result }}"
+          Z6A_RESULTS: "${{ steps.z6a.outputs.result }}"
+          Z6B_RESULTS: "${{ steps.z6b.outputs.result }}"
+          Z6C_RESULTS: "${{ steps.z6c.outputs.result }}"
+          Z6D_RESULTS: "${{ steps.z6d.outputs.result }}"
+          Z6E_RESULTS: "${{ steps.z6e.outputs.result }}"
+        with:
+          runners: z1a,z1b,z1c,z2a,z2b,z2c,z3a,z3b,z3c,z3d,z4a,z4b,z4c,z4d,z4e,z5a,z5b,z5c,z5d,z5e,z6a,z6b,z6c,z6d,z6e

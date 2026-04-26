@@ -1,0 +1,27 @@
+# ── Pliki wykonywalne (skompilowane programy) ─────────────────────────────────
+program
+program.exe
+prog
+prog.exe
+*.exe
+*.out
+a.out
+
+# ── VS Code — ignoruj wygenerowane pliki, ale ZACHOWAJ konfigurację ──────────
+.vscode/*.db
+.vscode/*.db-shm
+.vscode/*.db-wal
+.vscode/ipch/
+.vscode/browse.VC.opendb
+
+# ── Pliki tymczasowe kompilacji ───────────────────────────────────────────────
+*.o
+*.obj
+*.d
+
+# ── Windows ───────────────────────────────────────────────────────────────────
+Thumbs.db
+Desktop.ini
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
